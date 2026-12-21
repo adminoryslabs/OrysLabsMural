@@ -1,3 +1,5 @@
+> Generado desde el vault. No editar aquí; para cambiarlo, usa OrysLabsSystem.
+
 # OrysLabsMural — project instructions
 
 Self-hosted collaborative whiteboard used to teach live classes. ~25 concurrent students.
