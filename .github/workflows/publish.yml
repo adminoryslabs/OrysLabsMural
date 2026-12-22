@@ -31,6 +31,9 @@ jobs:
   # does not typecheck the test suite.
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     services:
       postgres:
         image: postgres:17-alpine
@@ -55,7 +58,7 @@ jobs:
           cache: npm
       - run: npm ci
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run typecheck
       - run: npx eslint .
       # Against a real PostgreSQL, never mocked — see CLAUDE.md.
@@ -105,7 +108,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_YJS_URL=${{ env.YJS_URL }}
           secrets: |
-            npm_token=${{ secrets.NPM_TOKEN }}
+            npm_token=${{ secrets.GITHUB_TOKEN }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
